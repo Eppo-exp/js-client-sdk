@@ -26,5 +26,5 @@ When publishing releases, the following rules apply:
 - A pre-release label is used without checking "Set as pre-release"
 
 The publish workflow uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OpenID Connect), so it needs no npm token.
-The trusted publisher on npmjs.com must name the `Eppo-exp/js-client-sdk` repository and the `publish.yml` workflow, and it must allow `npm publish`.
+The trusted publisher on npmjs.com must name the `Eppo-exp/js-client-sdk` repository and the `publish.yml` workflow, leave the environment blank, and allow `npm publish`.
 If you rename either one, update that setting first. Also keep `repository.url` in `package.json` equal to this repository.

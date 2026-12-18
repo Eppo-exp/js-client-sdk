@@ -3,29 +3,32 @@ on:
   release:
     types: [published]
 
-permissions:
-  id-token: write # npm trusted publishing (OIDC)
-  contents: read
-
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write # npm trusted publishing (OIDC)
+      contents: read
     steps:
       - uses: actions/checkout@v4
 
       - name: Parse version from tag
         id: version
-        uses: release-kit/semver@v2
+        uses: release-kit/semver@97491c46500b6e758ced599794164a234b8aa08c # v2
 
       - name: Display Release Plan
         if: ${{ !github.event.release.prerelease && !steps.version.outputs.prerelease }}
         run: |
-          echo "Publishing release ${{ steps.version.outputs.full }}"
+          echo "Publishing release $VERSION"
+        env:
+          VERSION: ${{ steps.version.outputs.full }}
 
       - name: Display Pre-release Plan
         if: ${{ github.event.release.prerelease && steps.version.outputs.prerelease }}
         run: |
-          echo "Publishing pre-relese ${{ steps.version.outputs.full }}"
+          echo "Publishing pre-release $VERSION"
+        env:
+          VERSION: ${{ steps.version.outputs.full }}
 
       - name: Validate inputs
         if: ${{ (github.event.release.prerelease && !steps.version.outputs.prerelease) || (!github.event.release.prerelease && steps.version.outputs.prerelease) }}
